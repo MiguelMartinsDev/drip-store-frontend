@@ -1,0 +1,104 @@
+# Drip Store — acesso ao Figma e planejamento visual
+
+**Permissão resolvida na [nova cópia do Figma](https://www.figma.com/design/W0plvvK70bzwvFYez4c8IT/Drip-Store---Projeto-Frontend?node-id=101-2).** A integração abriu a sessão, enumerou sete páginas e identificou os três frames desktop correspondentes ao [enunciado oficial](https://github.com/digitalcollegebr/projeto-digital-store#readme). O nó de entrada `101:2` é a página de capa; as telas obrigatórias estão na página `22:30` da nova cópia.
+
+## Acesso e identificadores
+
+File Key de referência: `W0plvvK70bzwvFYez4c8IT`. Os IDs abaixo pertencem a essa cópia. A recusa de permissão anterior dizia respeito ao arquivo `nUk0ihM3x4u8JQtxUoAEJf`.
+
+| Página                        | Frames e conteúdo identificados por metadados                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cover `101:2`                 | Apresentação `309:1457` de 3202 × 1855 px, com uma representação da home (`309:1459`).                                                                                                                                                                                                                                                                                           |
+| Páginas – Sprint 1 `22:30`    | Três telas desktop (tabela a seguir). Quatro frames de 375 px chamados **Home**: `332:788` (altura 4600), `332:3985` (2496), `332:3092` (2374), `332:3676` (827). Também há `Search open` `332:2160` (375 × 889), `Menu open` `332:2560` (375 × 812) e `Menu - mobile` `332:2951` (308 × 325). Os nomes repetidos não permitem atribuir com segurança os quatro frames às rotas. |
+| Páginas – Sprint 2 `391:6360` | Carrinho `403:388` / `403:906`, confirmação `403:591` / `403:1075`, sucesso `403:781` / `403:1271` e home com modal de carrinho `403:1575` / `403:1938` (desktop / mobile). Carrinho mobile minimizado `403:1406`.                                                                                                                                                               |
+| Páginas – Sprint 3 `474:635`  | Login `474:841` / `474:1332`; criação de conta `479:1007` / `479:1111`; formulário de cadastro `479:1425` / `479:1585`; meus pedidos `479:2193` / `479:2565`; minhas informações `479:3264` / `479:3563` (desktop / mobile). Menu mobile logado `479:2847`.                                                                                                                      |
+| Typography `0:1`              | Pranchas Desktop `0:22` e Mobile `1:16`, ambas de 1920 × 3976 px. Essas medidas são das pranchas de referência, não de dispositivos.                                                                                                                                                                                                                                             |
+| Components `33:552`           | Prancha `Buttons` `33:619`, 945 × 653 px.                                                                                                                                                                                                                                                                                                                                        |
+| Colors `4:32`                 | Prancha `Colors` `4:62`, 1920 × 2744 px.                                                                                                                                                                                                                                                                                                                                         |
+
+**Captura e contexto visual:** `get_screenshot` retornou uma captura da capa em 1000 × 580 px. Na árvore da home de apresentação, há rodapé `309:1460`, marca com vetor e texto “Drip Store” `309:1484`, chamada “Oferta especial”, instância `primary-button` `309:1493` e seta `Arrows/Right 24px` `309:1501` junto de “Ver todos”. Essa composição de capa tem escala própria: suas medidas não devem substituir as das telas navegáveis.
+
+**Limite da consulta:** `get_variable_defs` no nó de capa solicitou a seleção de uma camada e não devolveu valores. Depois do inventário, o MCP informou que a cota do plano Starter havia sido atingida, inclusive em `get_design_context` da home desktop. Não foram confirmados valores de variáveis, propriedades de variantes, fontes aplicadas, espaçamentos internos nem capturas individuais das três telas. A limitação atual é de cota, não de permissão.
+
+## Telas: enunciado × Figma
+
+| Tela acadêmica            | Rota indicada                                              | Composição exigida pelo README                                                                                                                                                | ID da tela no Figma                                                                                                        |
+| ------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `HomePage` (§5)           | `/`                                                        | Galeria de **1440 × 681 px**; “Coleções em destaque” com título centralizado e três imagens em linha, raio de 4 px; “Produtos em alta” com título à esquerda e oito produtos. | [Homepage design · `309:738`](https://www.figma.com/design/W0plvvK70bzwvFYez4c8IT/?node-id=309-738) · 1440 × 3744 px       |
+| `ProductListingPage` (§6) | `/produtos` na §6; `/products` na busca e nos recomendados | Ordenação por menor/maior preço e grupos de filtros à esquerda; listagem ao lado, com título que informa o total após os filtros.                                             | [Product List design · `321:54`](https://www.figma.com/design/W0plvvK70bzwvFYez4c8IT/?node-id=321-54) · 1440 × 3276 px     |
+| `ProductViewPage` (§7)    | `/product/:id`                                             | Galeria de **700 × 570 px**, raio de 4 px e miniaturas, ao lado da `BuyBox`; opções de cor e tamanho, botão “Comprar” e seção “Produtos recomendados” com link “Ver todos”.   | [Product Detail design · `324:785`](https://www.figma.com/design/W0plvvK70bzwvFYez4c8IT/?node-id=324-785) · 1440 × 2119 px |
+
+**Escopo:** a correspondência das três telas foi confirmada pelo nome e pela dimensão dos frames, não por uma validação de cada requisito interno. O Figma vai além do README: por exemplo, a Sprint 2 desenha um modal de carrinho, enquanto a §3.1.4 pede apenas um ícone sem ação. Login e cadastro da Sprint 3 constam no [escopo local](REQUIREMENTS.md). Para o catálogo, a [decisão do projeto](DECISIONS.md) mantém `/products`, com `?filter=...` na busca.
+
+## Componentes, medidas e estados do enunciado
+
+As dimensões estão em pixels de apresentação. Os nomes são os do README, não nomes de componentes ou variantes do Figma.
+
+| Componente                      | Requisito visual e comportamento verificável no enunciado                                                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Layout`, `Header`, `Logo`      | Cabeçalho e rodapé compartilhados, com o conteúdo da página entre eles. Logo de 253 × 44. Lupa à direita; clique ou Enter inicia a busca. “Cadastre-se” sublinhado, 16 px, `dark-gray-2`; “Entrar” de 114 × 40, raio 4, fundo `primary`, texto branco em negrito de 14 px. Carrinho apenas como ícone. Na navegação (Home, Produtos, Categorias, Meus Pedidos), o link ativo muda de cor e recebe uma linha abaixo. |
+| `Footer` e bloco de informações | Fundo `dark-gray`, logo e texto brancos, descrição, links sociais e grupos dinâmicos de links por título. Linha horizontal antes dos direitos autorais.                                                                                                                                                                                                                                                             |
+| `Section`                       | Título de 24 px em `dark-gray-2`, alinhado à esquerda por padrão ou centralizado. Link opcional à direita, alinhado ao título, de 18 px em `primary`.                                                                                                                                                                                                                                                               |
+| `ProductListing`, `ProductCard` | Um cartão por produto. Imagem de 292 × 321, nome e preço de 24 px em `dark-gray`. Com desconto: preço anterior riscado em `light-gray`; preço promocional de 24 px em `dark-gray`.                                                                                                                                                                                                                                  |
+| `Gallery`                       | Começa na primeira imagem; setas laterais centralizadas verticalmente. Seta anterior desabilitada no início e próxima desabilitada no fim. Miniaturas opcionais de 117 × 95 abaixo do slide, com o mesmo raio da imagem; selecionar troca a imagem principal e aplica borda de 2 px em `primary`.                                                                                                                   |
+| Ordenação e `FilterGroup`       | Seletor de 308 × 60 e painel branco de 308 de largura com altura conforme o conteúdo. “Ordenar por” e “Filtrar por” de 16 px; divisor de 1 px em `light-gray-2`. Título de grupo de 14 px; checkbox ou radio de 22 × 22 à esquerda do rótulo, com `primary`.                                                                                                                                                        |
+| `ProductOptions`                | Forma retangular de altura 46, borda de 1 px em `light-gray-2` e raio configurável; o texto da §7.2 não é claro sobre a largura. Forma circular de 31 × 31. Opção de texto de 24 px em `dark-gray-2` ou amostra preenchida pela cor; seleção destacada com borda de 2 px em `primary` (grafado `pramary` na §7.2).                                                                                                  |
+| `BuyBox`                        | Nome de 32 px, referência de 12 px, nota e avaliações de 14 px. Nota em caixa `warning` com raio 4 e estrela branca. Preço de 32 px; com desconto, o anterior passa a 16 px, riscado em `light-gray-2`. Descrição de 14 px, opções e botão “Comprar” com fundo `warning` e texto branco de 16 px.                                                                                                                   |
+
+`ProductDetails` também aparece na sugestão de estrutura de pastas, sem especificação visual independente. O README descreve seleção, navegação ativa, desconto e limites da galeria; não define uma aparência geral para hover, foco, carregamento ou erro. O [checklist local](CHECKLIST.md) prevê carregamento, erro e ausência de resultados como trabalho do projeto.
+
+## Cores, tipografia e espaçamento
+
+| Paleta do README (§2)  | Valores                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------ |
+| Marca                  | `primary` `#C92071` · `secondary` `#B5B6F2` · `tertiary` `#991956`                               |
+| Feedback               | `error` `#EE4266` · `success` `#52CA76` · `warning` `#F6AA1C`                                    |
+| Cinzas escuros         | `dark-gray` `#1F1F1F` · `dark-gray-2` `#474747` · `dark-gray-3` `#666666`                        |
+| Cinzas claros e branco | `light-gray` `#8F8F8F` · `light-gray-2` `#CCCCCC` · `light-gray-3` `#F5F5F5` · `white` `#FFFFFF` |
+
+**Tipografia:** os tamanhos por uso estão na tabela de componentes. O texto oficial não identifica família tipográfica, entrelinha nem espaçamento entre letras. **Espaçamento:** alinhamentos, bordas e raios estão descritos, mas não há escala numérica de margens, paddings ou distâncias entre cartões. Nenhuma dessas lacunas pôde ser medida no Figma.
+
+## Imagens, ícones e referências disponíveis
+
+Inventário da árvore do **repositório acadêmico**. Os SVGs e as imagens de catálogo foram incorporados localmente no Módulo 5; as referências em `doc/layout` não são imagens de produção.
+
+| Origem                                                                                                  | Arquivos confirmados                                                                                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`assets/`](https://github.com/digitalcollegebr/projeto-digital-store/tree/HEAD/assets)                 | `logo-header.svg`, `logo-footer.svg`, `mini-cart.svg`, `arrow-left.svg`, `arrow-right.svg`, `star-icon.svg`, `facebook.svg`, `instagram.svg`, `twitter.svg`. A lupa é exigida, mas não há SVG próprio para ela nessa pasta. |
+| [`public/`](https://github.com/digitalcollegebr/projeto-digital-store/tree/HEAD/public)                 | `home-slide-1.jpeg` a `home-slide-8.jpeg`; `collection-1.png` a `collection-3.png`; `product-thumb-1.jpeg` a `product-thumb-5.jpeg`; `produc-image-1.jpeg` a `produc-image-5.jpeg`.                                         |
+| [Referências de layout](https://github.com/digitalcollegebr/projeto-digital-store/tree/HEAD/doc/layout) | `home-page.png`, `product-listing-page.png`, `product-view-page.png` e recortes de componentes. O repositório inclui também `doc/slide.gif` como exemplo de interação.                                                      |
+
+Ao usar os arquivos, observar os nomes reais: o README exemplifica `product-image-*.png` e miniaturas `.png`, mas a árvore contém **`produc-image-*.jpeg`** (sem “t”) e miniaturas `.jpeg`. As setas estão diretamente em `assets/`, não em `assets/icons/`.
+
+## Desktop, mobile e próxima validação
+
+O Figma fornece referências de **1440 px no desktop e 375 px no mobile**, incluindo estados de busca e menu abertos. Essas larguras são medidas de frames, não breakpoints CSS. O README descreve coleções em linha, filtros laterais e galeria ao lado da caixa de compra, mas não fixa uma largura de transição nem o número de colunas intermediárias.
+
+Quando houver cota disponível, priorizar três verificações:
+
+1. Capturar os quatro frames mobile de nome `Home` da Sprint 1 e identificá-los pelo conteúdo.
+2. Ler as camadas de amostra nas pranchas de tipografia, cores e botões; distinguir estilos aplicados de variáveis vinculadas.
+3. Nos três frames desktop já identificados, medir cabeçalho, margens, intervalos dos cartões, filtros e galeria; comparar com as referências mobile e com as medidas do README.
+
+**Módulo 5:** a sessão abriu, mas as consultas dirigidas a `Typography - Desktop` (`0:22`) e `Buttons` (`33:619`) continuaram bloqueadas pela cota. A implementação usa os requisitos do README e os assets do repositório acadêmico. O [design system](DESIGN_SYSTEM.md) distingue tokens confirmados de escolhas provisórias. Para validar fonte e estados sem nova cota, são suficientes capturas das propriedades de texto e das variantes de botões; para comparar composição, usar os três frames da Sprint 1 e suas correspondências mobile. Não há comparação pixel a pixel concluída.
+
+## Revisão do Módulo 6 — referências locais e resultado
+
+Foram inspecionados os três PNGs desktop fornecidos. Suas dimensões coincidem com as dos frames identificados. As capturas do Chrome abaixo são da aplicação em modo `mock`, não exportações do Figma.
+
+| Página   | Referência local                        | Resultado desktop / mobile                                                                            |
+| -------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Home     | [1440 × 3744](figma/home.png)           | [1440 px](review/module-6/home-1440.jpg) · [375 px](review/module-6/home-375.jpg)                     |
+| Listagem | [1440 × 3276](figma/products.png)       | [1440 px](review/module-6/products-1440.jpg) · [375 px](review/module-6/products-375.jpg)             |
+| Detalhe  | [1440 × 2119](figma/product-detail.png) | [1440 px](review/module-6/product-detail-1440.jpg) · [375 px](review/module-6/product-detail-375.jpg) |
+
+- **Home:** texto e CTA à esquerda, galeria à direita, indicadores, três banners, atalhos de categorias, grade de oito produtos e oferta antes do rodapé. O título das coleções segue o alinhamento central do enunciado. Os JPEGs acadêmicos não são os recortes da campanha Nike da referência. A oferta exibe um item realmente com desconto na seleção carregada, sem atribuir uma marca ou promoção fictícia aos produtos da API.
+- **Listagem:** filtros laterais, três cartões por linha no desktop e selos calculados pelos preços. O seletor fica à esquerda conforme §6.1 do README (no PNG, fica à direita). A API tem categorias e preço, não marca, gênero ou condição: estes últimos não aparecem como controles sem efeito.
+- **Detalhe:** galeria, miniaturas, informações e opções lado a lado, seguidos por quatro recomendações quando disponíveis. Quantidade de imagens e opções depende do produto. A API não fornece estrelas nem número de avaliações; a tela não inventa esses dados. O CTA de compra continua desabilitado.
+- **Limites:** revisão de composição, não comparação pixel a pixel. Para conferir a adaptação mobile e as fontes, faltam as capturas das três telas a 375 px e o painel de propriedades tipográficas. A ausência de overflow foi testada nas cinco larguras; a checagem de contraste textual com axe foi executada nas capturas a 375 e 1440 px.
+
+### Refinamento após revisão manual
+
+O confronto entre os PNGs acima e a primeira rodada de JPEGs mostrou três diferenças corrigidas: o slide inicial já trazia o calçado cortado; as fotos ocupavam todo o cartão sem o espaço branco da referência; e as duas imagens de detalhe de cada fixture mostravam modelos diferentes. A [nova rodada](review/refinamento/README.md) usa fotografia acadêmica recortada com transparência, indicadores na base do banner, fotografia contida no cartão e duas apresentações da mesma foto no detalhe. O seletor de ordem ficou na lateral esquerda conforme §6.1 do README; os filtros continuam à esquerda no desktop e podem ser recolhidos no mobile.
+
+No Chrome a 1440 px, foram medidos **292 × 321 px** no quadro do cartão e **700 × 570 px** na galeria. As fotos são adaptações dos assets acadêmicos disponíveis, não os modelos exatos do protótipo nem vistas inéditas dos calçados. Os PNGs locais não incluem categorias, telas de conta, pedidos ou telas mobile, e não identificam a fonte. A verificação dessas páginas cobre a consistência com o design system, sem alegação de fidelidade pixel a pixel.

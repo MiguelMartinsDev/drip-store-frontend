@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Environment variables (nunca versionar segredos reais)
+.env
+.env.*
+!.env.example
+
+# Build & coverage outputs
+dist/
+coverage/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
