@@ -56,6 +56,13 @@ const products = [
   ],
 }));
 
+function normalize(text) {
+  return String(text ?? '')
+    .toLocaleLowerCase('pt-BR')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
 function pageOf(rows, { limit = 12, page = 1 }) {
   if (
     !Number.isSafeInteger(limit) ||
@@ -103,9 +110,7 @@ export const mock = {
             .some((id) => p.category_ids.includes(Number(id)))) &&
         p.price >= min &&
         p.price <= max &&
-        `${p.name} ${p.description}`
-          .toLocaleLowerCase('pt-BR')
-          .includes(match.toLocaleLowerCase('pt-BR'))
+        normalize(`${p.name} ${p.description}`).includes(normalize(match))
       );
     },
     'Produto'

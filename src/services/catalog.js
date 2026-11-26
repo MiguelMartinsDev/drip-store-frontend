@@ -14,7 +14,7 @@ function apiResource(client, path) {
     },
   };
 }
-export function createCatalog(mode = 'api', baseURL = 'http://localhost:3000') {
+export function createCatalog(mode = 'mock', baseURL = 'http://localhost:3000') {
   if (mode === 'mock') {
     const local = (key) => ({
       search: async (...args) => (await import('./mock')).mock[key].search(...args),
@@ -37,7 +37,10 @@ export function createCatalog(mode = 'api', baseURL = 'http://localhost:3000') {
       src ? new URL(src, new URL(baseURL, window.location.origin)).href : undefined,
   };
 }
-export const catalog = createCatalog(import.meta.env.VITE_DATA_MODE, import.meta.env.VITE_API_URL);
+export const catalog = createCatalog(
+  import.meta.env.VITE_DATA_MODE || 'mock',
+  import.meta.env.VITE_API_URL || 'http://localhost:3000'
+);
 export function reviewProps(product, mode = catalog.mode) {
   if (mode !== 'mock' || !product.demoReview) return {};
   const { stars, rating } = product.demoReview;

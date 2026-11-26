@@ -1,4 +1,4 @@
-import { it, expect, vi, afterEach } from 'vitest';
+import { it, expect, vi, afterEach, describe } from 'vitest';
 import axios from 'axios';
 import { createCatalog } from '../src/services/catalog';
 afterEach(() => vi.restoreAllMocks());
@@ -24,6 +24,78 @@ it('mock filtra antes de paginar e usa o contrato de detalhe dos dois recursos',
 });
 it('rejeita modo desconhecido', () =>
   expect(() => createCatalog('offline')).toThrow('VITE_DATA_MODE'));
+it('usa modo mock por padrão quando VITE_DATA_MODE não está definido', () => {
+  const c = createCatalog();
+  expect(c.mode).toBe('mock');
+  expect(c.products).toBeDefined();
+  expect(c.categories).toBeDefined();
+  expect(typeof c.imageUrl).toBe('function');
+});
+it('usa modo api somente quando configurado explicitamente', () => {
+  const c = createCatalog('api', 'http://localhost:3000');
+  expect(c.mode).toBe('api');
+});
+
+describe('pesquisa de produtos no modo mock', () => {
+  const products = createCatalog('mock').products;
+
+  it('encontra "tenis" ignorando acento', async () => {
+    const result = await products.search({ match: 'tenis', limit: -1 });
+    expect(result.total).toBeGreaterThan(0);
+    expect(result.data.some((p) => p.name.toLowerCase().includes('tênis'))).toBe(true);
+  });
+
+  it('encontra "tênis" com acento', async () => {
+    const result = await products.search({ match: 'tênis', limit: -1 });
+    expect(result.total).toBeGreaterThan(0);
+  });
+
+  it('encontra "TENIS" ignorando maiúsculas', async () => {
+    const result = await products.search({ match: 'TENIS', limit: -1 });
+    expect(result.total).toBeGreaterThan(0);
+  });
+
+  it('encontra "TÊNIS" ignorando acento e maiúsculas', async () => {
+    const result = await products.search({ match: 'TÊNIS', limit: -1 });
+    expect(result.total).toBeGreaterThan(0);
+  });
+
+  it('encontra pesquisa parcial', async () => {
+    const result = await products.search({ match: 'ten', limit: -1 });
+    expect(result.total).toBeGreaterThan(0);
+    expect(result.data.some((p) => normalizeName(p.name).includes('ten'))).toBe(true);
+  });
+
+  it('retorna todos os produtos quando pesquisa está vazia', async () => {
+    const result = await products.search({ match: '', limit: -1 });
+    expect(result.total).toBe(13);
+    expect(result.data).toHaveLength(13);
+  });
+
+  it('retorna zero produtos para termo inexistente', async () => {
+    const result = await products.search({ match: 'xyzzy-nonexistent', limit: -1 });
+    expect(result.total).toBe(0);
+    expect(result.data).toHaveLength(0);
+  });
+
+  it('combina pesquisa com filtro de categoria', async () => {
+    const result = await products.search({
+      match: 'tenis',
+      category_ids: '1',
+      limit: -1,
+    });
+    expect(result.total).toBeGreaterThan(0);
+    expect(result.data.every((p) => p.category_ids.includes(1))).toBe(true);
+  });
+});
+
+function normalizeName(name) {
+  return String(name ?? '')
+    .toLocaleLowerCase('pt-BR')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
 it('API usa URL e endpoints configurados, resolve mídia e propaga falha sem trocar de fonte', async () => {
   const get = vi
     .fn()

@@ -140,7 +140,7 @@ drip-store-frontend/
 │   └── styles/          # Tokens CSS e estilos da loja virtual
 │       ├── global.css   # Variáveis CSS e estilos globais
 │       └── storefront.css # Estilos específicos das páginas
-├── tests/               # 6 arquivos de teste Vitest (28 testes)
+├── tests/               # 6 arquivos de teste Vitest (38 testes)
 ├── docs/                # Documentação acadêmica do front-end
 │   ├── DESIGN_SYSTEM.md
 │   ├── FIGMA.md
@@ -249,9 +249,14 @@ drip-store-frontend/
 
 | Verificação              | Resultado                                      |
 | ------------------------ | ---------------------------------------------- |
-| Testes Vitest            | 28/28 aprovados (6 arquivos)                   |
+| Testes Vitest            | 38/38 aprovados (6 arquivos)                   |
 | ESLint                   | Sem erros ou avisos                            |
 | Prettier                 | Todos os arquivos formatados                   |
 | Build Vite               | 124 módulos, `dist` gerado, exit 0             |
 | `npm audit`              | 2 moderadas, 0 altas, 0 críticas               |
 | Modo `mock` independente | Sem chamadas à API, 0 dependências de back-end |
+
+### Correções Implementadas
+
+- **Modo catálogo padrão (`mock`):** quando `VITE_DATA_MODE` não está definido, a aplicação inicia automaticamente em modo simulado, sem depender de Express, MySQL ou arquivo `.env` real. O modo `api` é ativado somente mediante configuração explícita.
+- **Pesquisa sem acentos:** o mecanismo de busca do modo mock utiliza normalização Unicode (NFD com remoção de marcas diacríticas), ignorando diferenças de acento, case, espaços nas extremidades e permitindo pesquisas parciais por nome e descrição.
